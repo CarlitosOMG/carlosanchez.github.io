@@ -10,9 +10,16 @@
         <link rel="stylesheet" href="./css/style.css" />
         <script src="./js/i18n.js" defer></script>
         <script src="./js/experience.js" defer></script>
+        <script src="./js/scroll-reveal.js" defer></script>
     </head>
     <body>
         <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+        <div class="ambient-scallions" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
         <header class="site-header">
             <nav class="shell navigation">
                 <a class="brand" href="#inicio">CS<span>.js</span></a>
@@ -52,14 +59,16 @@
                         </a>
                     </div>
                 </div>
-                <div class="hero-portrait">
-                    <img src="./assets/foto.webp" alt="" width="1080" height="1080" fetchpriority="high" />
+                <div class="hero-visual">
+                    <div class="hero-portrait">
+                        <img src="./assets/foto.webp" alt="" width="1080" height="1080" fetchpriority="high" />
+                    </div>
                 </div>
             </section>
 
             <section class="section shell" id="sobre-mi" aria-labelledby="about-title">
-                <h2 class="section-title" id="about-title" data-i18n="about">Sobre mí</h2>
-                <div class="about-layout">
+                <h2 class="section-title scroll-reveal" id="about-title" data-i18n="about">Sobre mí</h2>
+                <div class="about-layout scroll-reveal">
                     <p class="about-description" data-i18n="aboutDescription">
                         Me gusta entender cómo funciona un proceso antes de convertirlo en una aplicación. He trabajado tanto en interfaces web como en APIs, bases de datos y reglas de negocio. También he coordinado un equipo de desarrollo y participado en decisiones de arquitectura e integración.
                     </p>
@@ -73,10 +82,10 @@
             </section>
 
             <section class="section shell" id="experiencia" aria-labelledby="experience-title">
-                <h2 class="section-title" id="experience-title" data-i18n="experience">Experiencia</h2>
+                <h2 class="section-title scroll-reveal" id="experience-title" data-i18n="experience">Experiencia</h2>
                 <div class="experience-list">
                     <article class="experience-entry experience-featured">
-                        <header class="experience-card">
+                        <header class="experience-card scroll-reveal">
                             <h3 id="experience-itsoeh">ITSOEH</h3>
                             <p class="role" data-i18n="itsoehRole">Desarrollador backend</p>
                             <p class="period" data-i18n="itsoehPeriod">Septiembre de 2026 – actualidad</p>
@@ -84,7 +93,7 @@
                                 <span aria-hidden="true">↘</span>
                             </button>
                         </header>
-                        <div class="experience-detail" id="experience-itsoeh-detail">
+                        <div class="experience-detail scroll-reveal" id="experience-itsoeh-detail">
                             <p data-i18n="itsoehDescription">
                                 Desarrollo el backend del sistema de Servicio Social y Residencia Profesional (SSyRP). Trabajo en la gestión de expedientes por etapas, la revisión de documentos, la verificación de pagos para emitir constancias y la descarga de expedientes finalizados en ZIP.
                             </p>
@@ -101,7 +110,7 @@
                         </div>
                     </article>
                     <article class="experience-entry">
-                        <header class="experience-card">
+                        <header class="experience-card scroll-reveal">
                             <h3 id="experience-quiroz">Quiroz y Asociados</h3>
                             <p class="role" data-i18n="quirozRole">Desarrollador freelance full-stack</p>
                             <p class="period" data-i18n="quirozPeriod">Abril de 2025 – actualidad</p>
@@ -126,7 +135,7 @@
                         </div>
                     </article>
                     <article class="experience-entry">
-                        <header class="experience-card">
+                        <header class="experience-card scroll-reveal">
                             <h3 id="experience-turing">Turing IA</h3>
                             <p class="role" data-i18n="turingRole">Practicante de desarrollo full-stack</p>
                             <p class="period" data-i18n="turingPeriod">Agosto de 2024 – febrero de 2025</p>
@@ -151,9 +160,9 @@
             </section>
 
             <section class="section shell" id="proyectos" aria-labelledby="projects-title">
-                <h2 class="section-title" id="projects-title" data-i18n="featuredProjects">Proyectos destacados</h2>
+                <h2 class="section-title scroll-reveal" id="projects-title" data-i18n="featuredProjects">Proyectos destacados</h2>
                 <div class="project-grid">
-                    <article class="project-card project-featured" id="proyecto-ssyrp" aria-labelledby="ssyrp-title" tabindex="-1">
+                    <article class="project-card project-featured scroll-reveal" id="proyecto-ssyrp" aria-labelledby="ssyrp-title" tabindex="-1">
                         <div class="project-summary">
                             <h3 id="ssyrp-title" data-i18n="ssyrpTitle">SSyRP · Gestión de expedientes académicos</h3>
                             <p data-i18n="ssyrpDescription">
@@ -184,7 +193,7 @@
                             </ol>
                         </div>
                     </article>
-                    <article class="project-card project-requisitions" id="proyecto-requisiciones" aria-labelledby="requisitions-title" tabindex="-1">
+                    <article class="project-card project-requisitions scroll-reveal" id="proyecto-requisiciones" aria-labelledby="requisitions-title" tabindex="-1">
                         <h3 id="requisitions-title" data-i18n="requisitionsTitle">Plataforma de requisiciones empresariales</h3>
                         <p data-i18n="requisitionsDescription">
                             Aplicación para crear, seguir y administrar requisiciones. Desarrollé componentes de la interfaz en Blazor WebAssembly y lógica de negocio en .NET, y coordiné la integración del trabajo del equipo.
@@ -196,7 +205,7 @@
                             <li>SQL Server</li>
                         </ul>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card scroll-reveal">
                         <header class="project-heading">
                             <h3 id="users-api-title" data-i18n="usersApiTitle">API de usuarios y productos</h3>
                             <time class="period" datetime="2023">2023</time>
@@ -214,7 +223,7 @@
                             <span aria-hidden="true">↗</span>
                         </a>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card scroll-reveal">
                         <header class="project-heading">
                             <h3 id="search-api-title" data-i18n="searchApiTitle">API de búsqueda de componentes de PC</h3>
                             <time class="period" datetime="2023">2023</time>
@@ -236,8 +245,8 @@
             </section>
 
             <section class="section shell" id="habilidades" aria-labelledby="skills-title">
-                <h2 class="section-title" id="skills-title" data-i18n="skills">Habilidades</h2>
-                <div class="skills-list">
+                <h2 class="section-title scroll-reveal" id="skills-title" data-i18n="skills">Habilidades</h2>
+                <div class="skills-list scroll-reveal">
                     <div class="skills-row">
                         <h3 data-i18n="languages">Lenguajes</h3>
                         <ul class="tags" role="list">
@@ -276,7 +285,7 @@
             </section>
 
             <section class="section shell contact-section" id="cv" aria-labelledby="contact-title">
-                <div class="contact-panel" id="contact">
+                <div class="contact-panel scroll-reveal" id="contact">
                     <div>
                         <h2 id="contact-title" data-i18n="contactTitle">Hablemos</h2>
                         <p data-i18n="contactDescription">
