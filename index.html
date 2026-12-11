@@ -95,7 +95,7 @@
                                 <li>SQL Server</li>
                             </ul>
                             <a class="text-link" href="#proyecto-ssyrp">
-                                <span data-i18n="viewSsyrp">Ver proyecto SSyRP</span>
+                                <span data-i18n="viewSsyrp">Ver caso de SSyRP</span>
                                 <span aria-hidden="true">↘</span>
                             </a>
                         </div>
@@ -153,22 +153,41 @@
             <section class="section shell" id="proyectos" aria-labelledby="projects-title">
                 <h2 class="section-title" id="projects-title" data-i18n="featuredProjects">Proyectos destacados</h2>
                 <div class="project-grid">
-                    <article class="project-card project-featured" id="proyecto-ssyrp">
-                        <h3 data-i18n="ssyrpTitle">SSyRP · Gestión de expedientes académicos</h3>
-                        <p data-i18n="ssyrpDescription">
-                            Sistema del ITSOEH para dar seguimiento a Servicio Social y Residencia Profesional. Mi trabajo en el backend cubre la revisión documental, las reglas para emitir constancias y la descarga del expediente completo.
-                        </p>
-                        <ul class="tags" role="list">
-                            <li>TypeScript</li>
-                            <li>NestJS</li>
-                            <li>MariaDB</li>
-                            <li>SQL Server</li>
-                        </ul>
+                    <article class="project-card project-featured" id="proyecto-ssyrp" aria-labelledby="ssyrp-title" tabindex="-1">
+                        <div class="project-summary">
+                            <h3 id="ssyrp-title" data-i18n="ssyrpTitle">SSyRP · Gestión de expedientes académicos</h3>
+                            <p data-i18n="ssyrpDescription">
+                                Sistema del ITSOEH para dar seguimiento a Servicio Social y Residencia Profesional. Desarrollo el backend que conecta las etapas del expediente con el trabajo de revisión y liberación del área encargada.
+                            </p>
+                            <ul class="tags" role="list">
+                                <li>TypeScript</li>
+                                <li>NestJS</li>
+                                <li>MariaDB</li>
+                                <li>SQL Server</li>
+                            </ul>
+                        </div>
+                        <div class="project-workflow">
+                            <h4 data-i18n="ssyrpWorkflow">Del expediente a la constancia</h4>
+                            <ol>
+                                <li>
+                                    <strong data-i18n="ssyrpReviewTitle">Revisión documental</strong>
+                                    <p data-i18n="ssyrpReview">El estudiante entrega documentos por etapa y el área encargada los revisa.</p>
+                                </li>
+                                <li>
+                                    <strong data-i18n="ssyrpPaymentTitle">Validación del pago</strong>
+                                    <p data-i18n="ssyrpPayment">El backend verifica la referencia vinculada antes de permitir la carga de la constancia.</p>
+                                </li>
+                                <li>
+                                    <strong data-i18n="ssyrpExportTitle">Cierre y descarga</strong>
+                                    <p data-i18n="ssyrpExport">El área puede descargar los documentos del expediente finalizado en un ZIP.</p>
+                                </li>
+                            </ol>
+                        </div>
                     </article>
-                    <article class="project-card" id="proyecto-requisiciones">
-                        <h3 data-i18n="requisitionsTitle">Plataforma de requisiciones empresariales</h3>
+                    <article class="project-card project-requisitions" id="proyecto-requisiciones" aria-labelledby="requisitions-title" tabindex="-1">
+                        <h3 id="requisitions-title" data-i18n="requisitionsTitle">Plataforma de requisiciones empresariales</h3>
                         <p data-i18n="requisitionsDescription">
-                            Aplicación que reúne la creación, el seguimiento y la administración de requisiciones. Desarrollé componentes de la interfaz y lógica de negocio, y coordiné la integración del equipo.
+                            Aplicación para crear, seguir y administrar requisiciones. Desarrollé componentes de la interfaz en Blazor WebAssembly y lógica de negocio en .NET, y coordiné la integración del trabajo del equipo.
                         </p>
                         <ul class="tags" role="list">
                             <li>C#</li>
@@ -179,7 +198,7 @@
                     </article>
                     <article class="project-card">
                         <header class="project-heading">
-                            <h3 data-i18n="usersApiTitle">API de usuarios y productos</h3>
+                            <h3 id="users-api-title" data-i18n="usersApiTitle">API de usuarios y productos</h3>
                             <time class="period" datetime="2023">2023</time>
                         </header>
                         <p data-i18n="usersApiDescription">
@@ -190,14 +209,14 @@
                             <li>MongoDB</li>
                             <li>JWT</li>
                         </ul>
-                        <a class="text-link" href="https://github.com/CarlitosOMG/auth-jwt">
-                            <span data-i18n="viewRepository">Ver repositorio</span>
+                        <a class="text-link project-link" href="https://github.com/CarlitosOMG/auth-jwt" aria-labelledby="users-repository users-api-title">
+                            <span id="users-repository" data-i18n="viewRepository">Ver repositorio</span>
                             <span aria-hidden="true">↗</span>
                         </a>
                     </article>
                     <article class="project-card">
                         <header class="project-heading">
-                            <h3 data-i18n="searchApiTitle">API de búsqueda de componentes de PC</h3>
+                            <h3 id="search-api-title" data-i18n="searchApiTitle">API de búsqueda de componentes de PC</h3>
                             <time class="period" datetime="2023">2023</time>
                         </header>
                         <p data-i18n="searchApiDescription">
@@ -208,8 +227,8 @@
                             <li>Express</li>
                             <li data-i18n="restApis">APIs REST</li>
                         </ul>
-                        <a class="text-link" href="https://github.com/CarlitosOMG/PC-Component-API">
-                            <span data-i18n="viewRepository">Ver repositorio</span>
+                        <a class="text-link project-link" href="https://github.com/CarlitosOMG/PC-Component-API" aria-labelledby="search-repository search-api-title">
+                            <span id="search-repository" data-i18n="viewRepository">Ver repositorio</span>
                             <span aria-hidden="true">↗</span>
                         </a>
                     </article>

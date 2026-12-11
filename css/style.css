@@ -380,8 +380,7 @@ section,
     margin-block: 0.3rem;
 }
 
-.experience-detail,
-.project-card {
+.experience-detail {
     display: grid;
     align-content: start;
     justify-items: start;
@@ -496,6 +495,8 @@ section,
 
 .experience-detail > p,
 .project-card > p,
+.project-summary > p,
+.project-workflow li p,
 .contact-panel p {
     color: var(--muted);
 }
@@ -526,16 +527,96 @@ section,
 }
 
 .project-card {
-    grid-template-rows: auto 1fr auto;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.95rem;
     padding: clamp(1.2rem, 3vw, 1.8rem);
 }
 
+.project-card > .tags {
+    margin-top: auto;
+}
+
+.project-card .tags {
+    gap: 0.45rem 0.55rem;
+}
+
+.project-card .tags li {
+    padding: 0.23rem 0.55rem;
+    border-color: #52736f;
+    border-radius: 2px;
+    background: #17282d;
+    box-shadow: 1px 2px 0 #10191f;
+}
+
+.project-featured,
+.project-requisitions {
+    grid-column: 1 / -1;
+}
+
 .project-featured {
-    border-top: 2px solid var(--pink);
+    display: grid;
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    padding: clamp(1.2rem, 4vw, 2.35rem);
+    border-top: 2px solid var(--mint);
+    background: var(--surface-raised);
+}
+
+.project-summary {
+    display: grid;
+    gap: 1rem;
+}
+
+.project-summary h3 {
+    max-width: 24ch;
+    font-size: clamp(1.5rem, 3.1vw, 2.25rem);
+    line-height: 1.13;
+}
+
+.project-workflow {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+}
+
+.project-workflow h4 {
+    margin: 0 0 0.65rem;
+    color: var(--mint);
+    font: 600 0.9rem/1.5 var(--mono);
+}
+
+.project-workflow ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding-inline-start: 1.4rem;
+}
+
+.project-workflow li {
+    padding-inline-start: 0.25rem;
+}
+
+.project-workflow li::marker {
+    color: var(--mint);
+    font-family: var(--mono);
+}
+
+.project-workflow li p {
+    font-size: 0.94rem;
+    line-height: 1.5;
 }
 
 .project-card:target {
     border-color: var(--pink);
+}
+
+.project-card:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
 }
 
 .project-heading {
@@ -544,6 +625,29 @@ section,
     align-items: baseline;
     justify-content: space-between;
     gap: 0.65rem;
+}
+
+.project-link {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border);
+}
+
+@media (min-width: 52rem) {
+    .project-featured {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    }
+}
+
+@media (min-width: 61rem) {
+    .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-requisitions {
+        grid-column: auto;
+    }
 }
 
 .skills-list .skills-row + .skills-row {

@@ -23,7 +23,7 @@ const english = {
     itsoehPeriod: 'September 2026 – Present',
     itsoehDescription:
         'I develop the backend for the Social Service and Professional Residency system (SSyRP). I work on managing academic records in stages, reviewing documents, verifying payments before issuing certificates, and downloading completed records as ZIP files.',
-    viewSsyrp: 'View the SSyRP project',
+    viewSsyrp: 'View the SSyRP case study',
     quirozRole: 'Freelance full-stack developer',
     quirozPeriod: 'April 2025 – Present',
     quirozDescription:
@@ -36,10 +36,17 @@ const english = {
     featuredProjects: 'Featured projects',
     ssyrpTitle: 'SSyRP · Academic records management',
     ssyrpDescription:
-        'An ITSOEH system for tracking Social Service and Professional Residency. My backend work covers document review, rules for issuing certificates, and downloading complete records.',
+        'An ITSOEH system for tracking Social Service and Professional Residency. I develop the backend that connects each stage of the process with the staff who review submissions and issue certificates.',
+    ssyrpWorkflow: 'From submission to certificate',
+    ssyrpReviewTitle: 'Document review',
+    ssyrpReview: 'Students submit documents at each stage for staff to review.',
+    ssyrpPaymentTitle: 'Payment verification',
+    ssyrpPayment: 'The backend verifies the linked payment reference before staff can upload the certificate.',
+    ssyrpExportTitle: 'Completion and download',
+    ssyrpExport: 'Staff can download the documents from a completed record as a ZIP file.',
     requisitionsTitle: 'Business requisition platform',
     requisitionsDescription:
-        'An application for creating, tracking, and managing requisitions. I built interface components and business logic and coordinated the team’s integration work.',
+        'An application for creating, tracking, and managing requisitions. I built interface components in Blazor WebAssembly and business logic in .NET, and coordinated the integration of the team’s work.',
     usersApiTitle: 'User and product API',
     usersApiDescription:
         'A REST service built with Express and MongoDB. It uses JWT authentication and role-based permissions to control who can view, create, edit, or delete products.',
