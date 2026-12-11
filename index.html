@@ -9,6 +9,7 @@
         <link rel="icon" href="./assets/icon.ico" />
         <link rel="stylesheet" href="./css/style.css" />
         <script src="./js/i18n.js" defer></script>
+        <script src="./js/experience.js" defer></script>
     </head>
     <body>
         <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -75,12 +76,15 @@
                 <h2 class="section-title" id="experience-title" data-i18n="experience">Experiencia</h2>
                 <div class="experience-list">
                     <article class="experience-entry experience-featured">
-                        <header>
-                            <h3>ITSOEH</h3>
+                        <header class="experience-card">
+                            <h3 id="experience-itsoeh">ITSOEH</h3>
                             <p class="role" data-i18n="itsoehRole">Desarrollador backend</p>
                             <p class="period" data-i18n="itsoehPeriod">Septiembre de 2026 – actualidad</p>
+                            <button class="experience-toggle" type="button" aria-labelledby="experience-itsoeh" aria-controls="experience-itsoeh-detail" hidden>
+                                <span aria-hidden="true">↘</span>
+                            </button>
                         </header>
-                        <div class="experience-detail">
+                        <div class="experience-detail" id="experience-itsoeh-detail">
                             <p data-i18n="itsoehDescription">
                                 Desarrollo el backend del sistema de Servicio Social y Residencia Profesional (SSyRP). Trabajo en la gestión de expedientes por etapas, la revisión de documentos, la verificación de pagos para emitir constancias y la descarga de expedientes finalizados en ZIP.
                             </p>
@@ -97,12 +101,15 @@
                         </div>
                     </article>
                     <article class="experience-entry">
-                        <header>
-                            <h3>Quiroz y Asociados</h3>
+                        <header class="experience-card">
+                            <h3 id="experience-quiroz">Quiroz y Asociados</h3>
                             <p class="role" data-i18n="quirozRole">Desarrollador freelance full-stack</p>
                             <p class="period" data-i18n="quirozPeriod">Abril de 2025 – actualidad</p>
+                            <button class="experience-toggle" type="button" aria-labelledby="experience-quiroz" aria-controls="experience-quiroz-detail" hidden>
+                                <span aria-hidden="true">↘</span>
+                            </button>
                         </header>
-                        <div class="experience-detail">
+                        <div class="experience-detail" id="experience-quiroz-detail">
                             <p data-i18n="quirozDescription">
                                 Lideré técnicamente a un equipo de cuatro personas en el desarrollo de una plataforma de requisiciones. Coordiné tareas y decisiones de arquitectura y contribuí a la lógica de negocio, las interfaces y la integración con la base de datos.
                             </p>
@@ -119,12 +126,15 @@
                         </div>
                     </article>
                     <article class="experience-entry">
-                        <header>
-                            <h3>Turing IA</h3>
+                        <header class="experience-card">
+                            <h3 id="experience-turing">Turing IA</h3>
                             <p class="role" data-i18n="turingRole">Practicante de desarrollo full-stack</p>
                             <p class="period" data-i18n="turingPeriod">Agosto de 2024 – febrero de 2025</p>
+                            <button class="experience-toggle" type="button" aria-labelledby="experience-turing" aria-controls="experience-turing-detail" hidden>
+                                <span aria-hidden="true">↘</span>
+                            </button>
                         </header>
-                        <div class="experience-detail">
+                        <div class="experience-detail" id="experience-turing-detail">
                             <p data-i18n="turingDescription">
                                 Desarrollé y mantuve aplicaciones web con JavaScript y TypeScript. Participé en el diseño e integración de APIs REST, la implementación de interfaces y la optimización de consultas en SQL Server y Snowflake.
                             </p>
