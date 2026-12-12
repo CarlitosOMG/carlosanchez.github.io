@@ -7,6 +7,13 @@
         section: block.closest('[data-scroll-return]'),
         projectCard: block.matches('.project-grid > .project-card')
     }))
+    const tagStacks = [...document.querySelectorAll('#proyectos .tags, #habilidades .tags')]
+        .map(list => ({
+            list,
+            card: list.closest('.project-card'),
+            returnBlock: list.closest('[data-scroll-return-block]'),
+            rows: []
+        }))
     const desktopProjectRow = window.matchMedia('(min-width: 61rem)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const sectionsAbove = new Set()
@@ -26,6 +33,106 @@
             top += parent.offsetTop + parent.clientTop
         }
         return top
+    }
+
+    function layoutTagStack(stack) {
+        const rows = []
+        let row
+        let rowTop = null
+
+        for (const tag of stack.list.children) {
+            const tagTop = tag.offsetTop
+            if (tagTop !== rowTop) {
+                rowTop = tagTop
+                row = { tags: [], edge: null, entering: false }
+                rows.push(row)
+            }
+            row.tags.push(tag)
+        }
+
+        const sameRows = rows.length === stack.rows.length && rows.every(({ tags }, index) => {
+            const previousTags = stack.rows[index].tags
+            return tags.length === previousTags.length && tags.every((tag, position) => tag === previousTags[position])
+        })
+        if (sameRows) return
+
+        stack.rows = rows
+        for (const { tags } of rows) {
+            tags.forEach((tag, index) => {
+                tag.classList.remove('is-tag-stack-pending', 'is-tag-stack-opening')
+                tag.style.setProperty('--tag-index', index)
+            })
+        }
+    }
+
+    function checkTagStacks(scroll, viewportTop, descending, returning) {
+        const viewportBottom = window.innerHeight
+        let checkAgain = false
+
+        for (const stack of tagStacks) {
+            const { list, card, returnBlock, rows } = stack
+            const movingParent = list.closest('.reveal-entered, .is-returning-block')
+            const parentIsMoving = movingParent && getComputedStyle(movingParent).animationName !== 'none'
+            const cardIsLegible = !card || Number(getComputedStyle(card).opacity) >= 0.8
+            const returnDelay = returnBlock?.classList.contains('is-returning-block')
+                ? getComputedStyle(returnBlock).animationDelay
+                : '0ms'
+
+            for (const row of rows) {
+                const first = row.tags[0]
+                const layoutTop = getLayoutTop(first) - scroll
+                const layoutBottom = layoutTop + first.offsetHeight
+                let top = Infinity
+                let bottom = -Infinity
+
+                for (const tag of row.tags) {
+                    const rect = tag.getBoundingClientRect()
+                    top = Math.min(top, rect.top)
+                    bottom = Math.max(bottom, rect.bottom)
+                }
+
+                const edge = Math.max(bottom, layoutBottom) <= viewportTop ? 'above'
+                    : Math.min(top, layoutTop) >= viewportBottom ? 'below' : null
+                if (edge) {
+                    if (row.edge !== edge) {
+                        row.edge = edge
+                        row.entering = false
+                        for (const tag of row.tags) {
+                            tag.classList.remove('is-tag-stack-opening')
+                            tag.classList.add('is-tag-stack-pending')
+                        }
+                    }
+                    continue
+                }
+                if (!row.edge) continue
+
+                const fromAbove = row.edge === 'above'
+                if (returning || descending) row.entering = fromAbove ? returning : descending
+                const visibleHeight = Math.min(bottom, viewportBottom) - Math.max(top, viewportTop)
+                const enoughVisible = visibleHeight >= Math.min((bottom - top) * 0.8, viewportBottom - viewportTop)
+
+                if (!enoughVisible || (row.entering && !cardIsLegible)) {
+                    // A row can come into view as its parent moves even after the scroll stops.
+                    if (row.entering && parentIsMoving) checkAgain = true
+                    continue
+                }
+                if (row.entering && (fromAbove ? blocksAbove.has(returnBlock) : list.closest('.reveal-pending'))) {
+                    continue
+                }
+
+                row.edge = null
+                for (const tag of row.tags) {
+                    if (row.entering) {
+                        tag.style.setProperty('--tag-parent-delay', returnDelay)
+                        tag.classList.replace('is-tag-stack-pending', 'is-tag-stack-opening')
+                    } else {
+                        tag.classList.remove('is-tag-stack-pending')
+                    }
+                }
+            }
+        }
+
+        if (checkAgain) queueScrollCheck()
     }
 
     function checkDownwardReveal(scroll, viewportTop, descending) {
@@ -127,6 +234,7 @@
         if (!reducedMotion.matches) {
             checkDownwardReveal(scroll, viewportTop, descending)
             checkReturningBlocks(scroll, viewportTop, returning)
+            checkTagStacks(scroll, viewportTop, descending, returning)
         }
 
         for (const section of sections) {
@@ -155,6 +263,8 @@
             target.classList.remove('reveal-entered')
         } else if (animationName === 'return-scroll-block' || animationName === 'return-project-card') {
             clearBlockReturn(target)
+        } else if (animationName === 'unstack-tags') {
+            target.classList.remove('is-tag-stack-opening')
         }
     })
 
@@ -166,9 +276,31 @@
             for (const { block } of returnBlocks) {
                 clearBlockReturn(block)
             }
+            for (const { rows } of tagStacks) {
+                for (const row of rows) {
+                    row.edge = null
+                    row.entering = false
+                    for (const tag of row.tags) {
+                        tag.classList.remove('is-tag-stack-pending', 'is-tag-stack-opening')
+                    }
+                }
+            }
         }
         queueScrollCheck()
     })
+
+    const tagLayoutObserver = new ResizeObserver(entries => {
+        const resizedLists = new Set(entries.map(({ target }) => target.closest('.tags')))
+        for (const stack of tagStacks) {
+            if (resizedLists.has(stack.list)) layoutTagStack(stack)
+        }
+        queueScrollCheck()
+    })
+    for (const stack of tagStacks) {
+        layoutTagStack(stack)
+        tagLayoutObserver.observe(stack.list)
+        for (const tag of stack.list.children) tagLayoutObserver.observe(tag)
+    }
 
     checkScrollMotion()
     window.addEventListener('scroll', queueScrollCheck, { passive: true })

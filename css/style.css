@@ -942,6 +942,31 @@ section,
             calc(var(--hero-letter-duration) + 12 * var(--hero-letter-stagger)) backwards;
     }
 
+    .tags > li:is(.is-tag-stack-pending, .is-tag-stack-opening) {
+        --tag-stack-x: calc(-1 * var(--tag-index) * var(--tag-stack-step, 16px));
+        --tag-stack-tilt: -2deg;
+    }
+
+    .tags > li:is(.is-tag-stack-pending, .is-tag-stack-opening):nth-child(even) {
+        --tag-stack-tilt: 2deg;
+    }
+
+    .tags > .is-tag-stack-pending {
+        translate: var(--tag-stack-x) 4px;
+        rotate: var(--tag-stack-tilt);
+    }
+
+    .tags > .is-tag-stack-opening {
+        animation: unstack-tags 260ms ease-out
+            calc(60ms + var(--tag-parent-delay) + var(--tag-index) * 50ms) backwards;
+    }
+
+    @media (max-width: 43rem) {
+        .tags {
+            --tag-stack-step: 11px;
+        }
+    }
+
     @media (max-width: 43rem) and (max-height: 52.5rem), (max-width: 23.5rem) and (max-height: 55rem) {
         @supports (animation-timeline: view()) and (animation-range: entry 100% entry calc(100% + 80px)) {
             .hero-portrait-corner {
@@ -1106,6 +1131,18 @@ section,
 
     to {
         clip-path: inset(0);
+    }
+}
+
+@keyframes unstack-tags {
+    from {
+        translate: var(--tag-stack-x) 4px;
+        rotate: var(--tag-stack-tilt);
+    }
+
+    to {
+        translate: 0 0;
+        rotate: 0deg;
     }
 }
 
