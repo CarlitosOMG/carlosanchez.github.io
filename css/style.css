@@ -387,8 +387,13 @@ section,
     border-top: 1px solid var(--border);
 }
 
+[data-scroll-return] {
+    position: relative;
+}
+
 .section-title,
 .contact-panel h2 {
+    position: relative;
     margin-bottom: 1.75rem;
     font-size: clamp(2.1rem, 4.1vw, 3.2rem);
     font-weight: 730;
@@ -442,6 +447,12 @@ section,
 .project-grid {
     display: grid;
     gap: 1rem;
+}
+
+.experience-stack-frame {
+    --return-delay: 100ms;
+    --return-distance: -18px;
+    --return-opacity: 0.88;
 }
 
 .experience-entry {
@@ -638,9 +649,15 @@ section,
     box-shadow: 1px 2px 0 #10191f;
 }
 
-.project-featured,
+.project-featured-frame,
 .project-requisitions {
     grid-column: 1 / -1;
+}
+
+.project-featured-frame {
+    --return-delay: 140ms;
+    --return-distance: -16px;
+    --return-opacity: 0.88;
 }
 
 .project-featured {
@@ -905,6 +922,30 @@ section,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .is-scroll-returning .scroll-return-content:not(:focus-within) {
+        animation: return-to-section 420ms cubic-bezier(0.22, 0.61, 0.36, 1) var(--return-delay, 0ms) backwards;
+    }
+
+    .is-scroll-returning .scroll-return-content:not(:focus-within) :is(.section-title, .contact-panel h2)::after {
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-end: -0.4rem;
+        inline-size: clamp(3rem, 9vw, 5rem);
+        block-size: 2px;
+        border-radius: 2px;
+        background: var(--mint);
+        pointer-events: none;
+        transform-origin: left center;
+        animation: draw-return-accent 520ms ease-out 50ms both;
+        content: "";
+    }
+
+    @media (max-width: 43rem) {
+        [data-scroll-return] {
+            --return-distance: -20px;
+        }
+    }
+
     .ambient-scallions span {
         animation: float-scallions var(--float-duration) ease-in-out var(--float-delay) infinite alternate;
     }
@@ -998,6 +1039,39 @@ section,
         opacity: 1;
         translate: none;
         rotate: none;
+    }
+}
+
+@keyframes return-to-section {
+    from {
+        opacity: var(--return-opacity, 0.76);
+        translate: 0 var(--return-distance, -28px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes draw-return-accent {
+    from {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    20% {
+        opacity: 0.72;
+    }
+
+    52%, 68% {
+        opacity: 0.72;
+        transform: scaleX(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scaleX(1);
     }
 }
 

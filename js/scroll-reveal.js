@@ -23,3 +23,47 @@
         }
     }
 }
+
+{
+    const header = document.querySelector('.site-header')
+    const sections = [...document.querySelectorAll('[data-scroll-return]')]
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sectionsAbove = new Set()
+    let previousScroll = window.scrollY
+    let framePending = false
+
+    function checkScrollReturn() {
+        framePending = false
+        const scroll = window.scrollY
+        const returning = scroll < previousScroll && !reducedMotion.matches
+        const viewportTop = Math.max(0, header.getBoundingClientRect().bottom)
+        previousScroll = scroll
+
+        for (const section of sections) {
+            // Layout offsets stay fixed while the content inside the section animates.
+            const contentTop = section.getBoundingClientRect().top + section.firstElementChild.offsetTop
+
+            if (contentTop < viewportTop - 32 && !sectionsAbove.has(section)) {
+                sectionsAbove.add(section)
+                section.classList.remove('is-scroll-returning')
+            } else if (contentTop >= viewportTop + 32 && sectionsAbove.delete(section) &&
+                returning && contentTop < window.innerHeight) {
+                section.classList.add('is-scroll-returning')
+            }
+        }
+    }
+
+    function queueScrollCheck() {
+        if (!framePending) {
+            framePending = true
+            window.requestAnimationFrame(checkScrollReturn)
+        }
+    }
+
+    checkScrollReturn()
+    window.addEventListener('scroll', queueScrollCheck, { passive: true })
+    window.addEventListener('resize', () => {
+        previousScroll = window.scrollY
+        queueScrollCheck()
+    })
+}
