@@ -22,7 +22,10 @@
         </div>
         <header class="site-header">
             <nav class="shell navigation">
-                <a class="brand" href="#inicio">CS<span>.js</span></a>
+                <a class="brand" href="#inicio">
+                    <img class="brand-miku" src="./assets/mini-miku.png" alt="" width="192" height="192" />
+                    <span class="brand-wordmark">CS<span>.js</span></span>
+                </a>
                 <ul class="navigation-links" role="list">
                     <li><a href="#sobre-mi" data-i18n="about">Sobre mí</a></li>
                     <li><a href="#experiencia" data-i18n="experience">Experiencia</a></li>
@@ -44,25 +47,28 @@
             <section class="hero shell" id="inicio" aria-labelledby="hero-title">
                 <div class="hero-copy">
                     <p class="eyebrow" data-i18n="heroRole">Desarrollador de software full-stack</p>
-                    <h1 id="hero-title" aria-label="Carlos Sánchez">
-                        <span class="hero-name-line" aria-hidden="true">
-                            <span style="--hero-letter-index: 0">C</span>
-                            <span style="--hero-letter-index: 1">a</span>
-                            <span style="--hero-letter-index: 2">r</span>
-                            <span style="--hero-letter-index: 3">l</span>
-                            <span style="--hero-letter-index: 4">o</span>
-                            <span style="--hero-letter-index: 5">s</span>
-                        </span>
-                        <span class="hero-name-line" aria-hidden="true">
-                            <span style="--hero-letter-index: 6">S</span>
-                            <span style="--hero-letter-index: 7">á</span>
-                            <span style="--hero-letter-index: 8">n</span>
-                            <span style="--hero-letter-index: 9">c</span>
-                            <span style="--hero-letter-index: 10">h</span>
-                            <span style="--hero-letter-index: 11">e</span>
-                            <span style="--hero-letter-index: 12">z</span>
-                        </span>
-                    </h1>
+                    <div class="hero-heading">
+                        <h1 id="hero-title" aria-label="Carlos Sánchez">
+                            <span class="hero-name-line" aria-hidden="true">
+                                <span style="--hero-letter-index: 0">C</span>
+                                <span style="--hero-letter-index: 1">a</span>
+                                <span style="--hero-letter-index: 2">r</span>
+                                <span style="--hero-letter-index: 3">l</span>
+                                <span style="--hero-letter-index: 4">o</span>
+                                <span style="--hero-letter-index: 5">s</span>
+                            </span>
+                            <span class="hero-name-line" aria-hidden="true">
+                                <span style="--hero-letter-index: 6">S</span>
+                                <span style="--hero-letter-index: 7">á</span>
+                                <span style="--hero-letter-index: 8">n</span>
+                                <span style="--hero-letter-index: 9">c</span>
+                                <span style="--hero-letter-index: 10">h</span>
+                                <span style="--hero-letter-index: 11">e</span>
+                                <span style="--hero-letter-index: 12">z</span>
+                            </span>
+                        </h1>
+                        <img class="hero-miku" src="./assets/mini-miku.png" alt="" width="192" height="192" />
+                    </div>
                     <p class="hero-description" data-i18n="heroDescription">
                         Desarrollo aplicaciones web y APIs para gestionar procesos como requisiciones empresariales y expedientes académicos.
                     </p>
@@ -364,7 +370,8 @@
 
         <footer class="site-footer shell">
             <p data-i18n="copyright">© 2026 Carlos Isaac Sánchez Calva. Todos los derechos reservados.</p>
-            <a class="text-link" href="#inicio">
+            <a class="text-link footer-top-link" href="#inicio">
+                <img src="./assets/coletas-miku.png" alt="" width="384" height="384" loading="lazy" />
                 <span data-i18n="backToTop">Volver al inicio</span>
                 <span aria-hidden="true">↑</span>
             </a>

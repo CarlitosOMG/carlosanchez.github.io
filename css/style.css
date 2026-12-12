@@ -103,13 +103,21 @@ section,
 }
 
 .brand {
+    display: inline-flex;
     width: max-content;
+    align-items: center;
+    gap: 0.4rem;
     color: var(--text);
     font: 700 1.32rem/1 var(--mono);
     letter-spacing: -0.055em;
 }
 
-.brand span,
+.brand-miku {
+    width: 2.625rem;
+    height: auto;
+}
+
+.brand-wordmark > span,
 .eyebrow,
 .text-link {
     color: var(--mint);
@@ -196,6 +204,10 @@ section,
     font-weight: 760;
     line-height: 0.91;
     letter-spacing: -0.075em;
+}
+
+.hero-miku {
+    display: none;
 }
 
 .hero-name-line {
@@ -831,12 +843,23 @@ section,
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 0.65rem 1rem;
     padding-block: 1.35rem 2rem;
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 0.85rem;
+}
+
+.footer-top-link {
+    align-items: center;
+}
+
+.footer-top-link img {
+    flex: none;
+    width: 2.75rem;
+    height: auto;
+    opacity: 0.78;
 }
 
 @media (max-width: 56rem) {
@@ -886,6 +909,23 @@ section,
         font-size: clamp(3.8rem, 13vw, 5.75rem);
     }
 
+    .brand-miku {
+        display: none;
+    }
+
+    .hero-heading {
+        display: flex;
+        align-items: center;
+        gap: clamp(0.4rem, 2vw, 1rem);
+    }
+
+    .hero-miku {
+        display: block;
+        flex: none;
+        width: clamp(2.75rem, 12vw, 3rem);
+        height: auto;
+    }
+
     .hero-visual {
         width: min(calc(100% - 1.35rem), 22rem);
         justify-self: start;
@@ -922,6 +962,15 @@ section,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .brand-miku {
+        transition: rotate 220ms ease, translate 220ms ease;
+    }
+
+    .brand:is(:hover, :focus-visible) .brand-miku {
+        rotate: -7deg;
+        translate: 0 -1px;
+    }
+
     .hero-name-line > span {
         animation: settle-hero-letter var(--hero-letter-duration) ease-out
             calc(var(--hero-letter-index) * var(--hero-letter-stagger)) backwards;
