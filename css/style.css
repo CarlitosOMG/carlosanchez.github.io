@@ -1005,14 +1005,6 @@ section,
         }
     }
 
-    @supports (animation-timeline: view()) and (animation-range: entry) {
-        .scroll-reveal:not(:where(.reveal-pending, .reveal-entered)) {
-            animation: reveal-on-scroll 1ms ease-out both;
-            animation-timeline: view(block 0px 10%);
-            animation-range: entry;
-        }
-    }
-
     .reveal-pending {
         opacity: 0.12;
         translate: var(--reveal-slide, 0rem) var(--reveal-distance, 2.25rem);
@@ -1021,17 +1013,6 @@ section,
 
     .reveal-entered {
         animation: reveal-on-scroll 640ms cubic-bezier(0.2, 0.7, 0.25, 1) var(--reveal-delay, 0ms) both;
-    }
-
-    @supports (timeline-trigger: --reveal view(block 0px 10%) cover) and (animation-trigger: --reveal play-once) and (trigger-scope: --reveal) {
-        .scroll-reveal {
-            animation: reveal-on-scroll 640ms cubic-bezier(0.2, 0.7, 0.25, 1) var(--reveal-delay, 0ms) both;
-            animation-timeline: auto;
-            animation-range: normal;
-            trigger-scope: --reveal;
-            timeline-trigger: --reveal view(block 0px 10%) cover;
-            animation-trigger: --reveal play-once;
-        }
     }
 
     .scroll-reveal:is(:target, :focus-within) {
