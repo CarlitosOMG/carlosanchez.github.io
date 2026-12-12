@@ -449,12 +449,6 @@ section,
     gap: 1rem;
 }
 
-.experience-stack-frame {
-    --return-delay: 100ms;
-    --return-distance: -18px;
-    --return-opacity: 0.88;
-}
-
 .experience-entry {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -484,6 +478,10 @@ section,
     align-content: start;
     justify-items: start;
     gap: 0.95rem;
+}
+
+.experience-detail p > [data-scroll-return-block] {
+    display: block;
 }
 
 .experience-interactive {
@@ -652,12 +650,6 @@ section,
 .project-featured-frame,
 .project-requisitions {
     grid-column: 1 / -1;
-}
-
-.project-featured-frame {
-    --return-delay: 140ms;
-    --return-distance: -16px;
-    --return-opacity: 0.88;
 }
 
 .project-featured {
@@ -923,7 +915,15 @@ section,
 
 @media (prefers-reduced-motion: no-preference) {
     .is-scroll-returning .scroll-return-content:not(:focus-within) {
-        animation: return-to-section 420ms cubic-bezier(0.22, 0.61, 0.36, 1) var(--return-delay, 0ms) backwards;
+        animation: return-to-section 420ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    }
+
+    .is-returning-block:not(:focus-within) {
+        animation: var(--block-return-animation, return-scroll-block) 320ms ease-out var(--block-return-delay, 0ms) backwards;
+    }
+
+    .is-returning-block.has-return-delay {
+        --block-return-delay: 70ms;
     }
 
     .is-scroll-returning .scroll-return-content:not(:focus-within) :is(.section-title, .contact-panel h2)::after {
@@ -990,6 +990,11 @@ section,
     }
 
     @media (min-width: 61rem) {
+        .project-grid > .project-card.is-returning-block {
+            --block-return-animation: return-project-card;
+            --block-return-delay: calc(var(--project-return-order, 0) * 100ms);
+        }
+
         .project-card:nth-child(2) {
             --reveal-slide: 0.9rem;
             --reveal-angle: -1.7deg;
@@ -1025,8 +1030,41 @@ section,
 
 @keyframes return-to-section {
     from {
-        opacity: var(--return-opacity, 0.76);
+        opacity: 0.76;
         translate: 0 var(--return-distance, -28px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes return-scroll-block {
+    from {
+        opacity: 0.8;
+        translate: 0 -12px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes return-project-card {
+    from {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    20% {
+        opacity: 0.94;
+    }
+
+    30% {
+        translate: 0 -12px;
+        animation-timing-function: ease-in-out;
     }
 
     to {

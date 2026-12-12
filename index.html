@@ -69,16 +69,16 @@
             <section class="section shell" id="sobre-mi" aria-labelledby="about-title" data-scroll-return>
                 <div class="scroll-return-content">
                     <h2 class="section-title scroll-reveal" id="about-title" data-i18n="about">Sobre mí</h2>
-                    <div class="about-layout scroll-reveal">
-                        <p class="about-description" data-i18n="aboutDescription">
-                            Me gusta entender cómo funciona un proceso antes de convertirlo en una aplicación. He trabajado tanto en interfaces web como en APIs, bases de datos y reglas de negocio. También he coordinado un equipo de desarrollo y participado en decisiones de arquitectura e integración.
-                        </p>
-                        <div class="education">
-                            <h3 class="eyebrow" data-i18n="education">Formación</h3>
-                            <p class="degree" data-i18n="degree">Ingeniería en Sistemas Computacionales</p>
-                            <p lang="es">Instituto Tecnológico Superior del Occidente del Estado de Hidalgo (ITSOEH)</p>
-                            <p class="period" data-i18n="educationPeriod">Agosto de 2019 – agosto de 2024</p>
-                        </div>
+                </div>
+                <div class="about-layout scroll-reveal">
+                    <p class="about-description" data-scroll-return-block data-i18n="aboutDescription">
+                        Me gusta entender cómo funciona un proceso antes de convertirlo en una aplicación. He trabajado tanto en interfaces web como en APIs, bases de datos y reglas de negocio. También he coordinado un equipo de desarrollo y participado en decisiones de arquitectura e integración.
+                    </p>
+                    <div class="education" data-scroll-return-block>
+                        <h3 class="eyebrow" data-i18n="education">Formación</h3>
+                        <p class="degree" data-i18n="degree">Ingeniería en Sistemas Computacionales</p>
+                        <p lang="es">Instituto Tecnológico Superior del Occidente del Estado de Hidalgo (ITSOEH)</p>
+                        <p class="period" data-i18n="educationPeriod">Agosto de 2019 – agosto de 2024</p>
                     </div>
                 </div>
             </section>
@@ -87,10 +87,10 @@
                 <div class="scroll-return-content">
                     <h2 class="section-title scroll-reveal" id="experience-title" data-i18n="experience">Experiencia</h2>
                 </div>
-                <div class="scroll-return-content experience-stack-frame">
+                <div class="experience-stack-frame">
                     <div class="experience-list">
                         <article class="experience-entry experience-featured">
-                            <header class="experience-card scroll-reveal">
+                            <header class="experience-card scroll-reveal" data-scroll-return-block>
                                 <h3 id="experience-itsoeh">ITSOEH</h3>
                                 <p class="role" data-i18n="itsoehRole">Desarrollador backend</p>
                                 <p class="period" data-i18n="itsoehPeriod">Septiembre de 2026 – actualidad</p>
@@ -99,15 +99,19 @@
                                 </button>
                             </header>
                             <div class="experience-detail scroll-reveal" id="experience-itsoeh-detail">
-                                <p data-i18n="itsoehDescription">
-                                    Desarrollo el backend del sistema de Servicio Social y Residencia Profesional (SSyRP). Trabajo en la gestión de expedientes por etapas, la revisión de documentos, la verificación de pagos para emitir constancias y la descarga de expedientes finalizados en ZIP.
+                                <p>
+                                    <span data-scroll-return-block data-i18n="itsoehDescription">
+                                        Desarrollo el backend del sistema de Servicio Social y Residencia Profesional (SSyRP). Trabajo en la gestión de expedientes por etapas, la revisión de documentos, la verificación de pagos para emitir constancias y la descarga de expedientes finalizados en ZIP.
+                                    </span>
                                 </p>
-                                <ul class="tags" role="list">
-                                    <li>TypeScript</li>
-                                    <li>NestJS</li>
-                                    <li>MariaDB</li>
-                                    <li>SQL Server</li>
-                                </ul>
+                                <div>
+                                    <ul class="tags" role="list" data-scroll-return-block>
+                                        <li>TypeScript</li>
+                                        <li>NestJS</li>
+                                        <li>MariaDB</li>
+                                        <li>SQL Server</li>
+                                    </ul>
+                                </div>
                                 <a class="text-link" href="#proyecto-ssyrp">
                                     <span data-i18n="viewSsyrp">Ver caso de SSyRP</span>
                                     <span aria-hidden="true">↘</span>
@@ -115,7 +119,7 @@
                             </div>
                         </article>
                         <article class="experience-entry">
-                            <header class="experience-card scroll-reveal">
+                            <header class="experience-card scroll-reveal" data-scroll-return-block>
                                 <h3 id="experience-quiroz">Quiroz y Asociados</h3>
                                 <p class="role" data-i18n="quirozRole">Desarrollador freelance full-stack</p>
                                 <p class="period" data-i18n="quirozPeriod">Abril de 2025 – actualidad</p>
@@ -124,15 +128,19 @@
                                 </button>
                             </header>
                             <div class="experience-detail" id="experience-quiroz-detail">
-                                <p data-i18n="quirozDescription">
-                                    Lideré técnicamente a un equipo de cuatro personas en el desarrollo de una plataforma de requisiciones. Coordiné tareas y decisiones de arquitectura y contribuí a la lógica de negocio, las interfaces y la integración con la base de datos.
+                                <p>
+                                    <span data-scroll-return-block data-i18n="quirozDescription">
+                                        Lideré técnicamente a un equipo de cuatro personas en el desarrollo de una plataforma de requisiciones. Coordiné tareas y decisiones de arquitectura y contribuí a la lógica de negocio, las interfaces y la integración con la base de datos.
+                                    </span>
                                 </p>
-                                <ul class="tags" role="list">
-                                    <li>C#</li>
-                                    <li>.NET</li>
-                                    <li>Blazor WebAssembly</li>
-                                    <li>SQL Server</li>
-                                </ul>
+                                <div>
+                                    <ul class="tags" role="list" data-scroll-return-block>
+                                        <li>C#</li>
+                                        <li>.NET</li>
+                                        <li>Blazor WebAssembly</li>
+                                        <li>SQL Server</li>
+                                    </ul>
+                                </div>
                                 <a class="text-link" href="#proyecto-requisiciones">
                                     <span data-i18n="viewRequisitions">Ver plataforma de requisiciones</span>
                                     <span aria-hidden="true">↘</span>
@@ -140,7 +148,7 @@
                             </div>
                         </article>
                         <article class="experience-entry">
-                            <header class="experience-card scroll-reveal">
+                            <header class="experience-card scroll-reveal" data-scroll-return-block>
                                 <h3 id="experience-turing">Turing IA</h3>
                                 <p class="role" data-i18n="turingRole">Practicante de desarrollo full-stack</p>
                                 <p class="period" data-i18n="turingPeriod">Agosto de 2024 – febrero de 2025</p>
@@ -149,16 +157,20 @@
                                 </button>
                             </header>
                             <div class="experience-detail" id="experience-turing-detail">
-                                <p data-i18n="turingDescription">
-                                    Desarrollé y mantuve aplicaciones web con JavaScript y TypeScript. Participé en el diseño e integración de APIs REST, la implementación de interfaces y la optimización de consultas en SQL Server y Snowflake.
+                                <p>
+                                    <span data-scroll-return-block data-i18n="turingDescription">
+                                        Desarrollé y mantuve aplicaciones web con JavaScript y TypeScript. Participé en el diseño e integración de APIs REST, la implementación de interfaces y la optimización de consultas en SQL Server y Snowflake.
+                                    </span>
                                 </p>
-                                <ul class="tags" role="list">
-                                    <li>JavaScript</li>
-                                    <li>TypeScript</li>
-                                    <li data-i18n="restApis">APIs REST</li>
-                                    <li>SQL Server</li>
-                                    <li>Snowflake</li>
-                                </ul>
+                                <div>
+                                    <ul class="tags" role="list" data-scroll-return-block>
+                                        <li>JavaScript</li>
+                                        <li>TypeScript</li>
+                                        <li data-i18n="restApis">APIs REST</li>
+                                        <li>SQL Server</li>
+                                        <li>Snowflake</li>
+                                    </ul>
+                                </div>
                             </div>
                         </article>
                     </div>
@@ -170,9 +182,9 @@
                     <h2 class="section-title scroll-reveal" id="projects-title" data-i18n="featuredProjects">Proyectos destacados</h2>
                 </div>
                 <div class="project-grid">
-                    <div class="scroll-return-content project-featured-frame">
+                    <div class="project-featured-frame">
                         <article class="project-card project-featured scroll-reveal" id="proyecto-ssyrp" aria-labelledby="ssyrp-title" tabindex="-1">
-                            <div class="project-summary">
+                            <div class="project-summary" data-scroll-return-block>
                                 <h3 id="ssyrp-title" data-i18n="ssyrpTitle">SSyRP · Gestión de expedientes académicos</h3>
                                 <p data-i18n="ssyrpDescription">
                                     Sistema del ITSOEH para dar seguimiento a Servicio Social y Residencia Profesional. Desarrollo el backend que conecta las etapas del expediente con el trabajo de revisión y liberación del área encargada.
@@ -184,7 +196,7 @@
                                     <li>SQL Server</li>
                                 </ul>
                             </div>
-                            <div class="project-workflow">
+                            <div class="project-workflow" data-scroll-return-block>
                                 <h4 data-i18n="ssyrpWorkflow">Del expediente a la constancia</h4>
                                 <ol>
                                     <li>
@@ -203,7 +215,7 @@
                             </div>
                         </article>
                     </div>
-                    <article class="project-card project-requisitions scroll-reveal" id="proyecto-requisiciones" aria-labelledby="requisitions-title" tabindex="-1">
+                    <article class="project-card project-requisitions scroll-reveal" data-scroll-return-block id="proyecto-requisiciones" aria-labelledby="requisitions-title" tabindex="-1">
                         <h3 id="requisitions-title" data-i18n="requisitionsTitle">Plataforma de requisiciones empresariales</h3>
                         <p data-i18n="requisitionsDescription">
                             Aplicación para crear, seguir y administrar requisiciones. Desarrollé componentes de la interfaz en Blazor WebAssembly y lógica de negocio en .NET, y coordiné la integración del trabajo del equipo.
@@ -215,7 +227,7 @@
                             <li>SQL Server</li>
                         </ul>
                     </article>
-                    <article class="project-card scroll-reveal">
+                    <article class="project-card scroll-reveal" data-scroll-return-block>
                         <header class="project-heading">
                             <h3 id="users-api-title" data-i18n="usersApiTitle">API de usuarios y productos</h3>
                             <time class="period" datetime="2023">2023</time>
@@ -233,7 +245,7 @@
                             <span aria-hidden="true">↗</span>
                         </a>
                     </article>
-                    <article class="project-card scroll-reveal">
+                    <article class="project-card scroll-reveal" data-scroll-return-block>
                         <header class="project-heading">
                             <h3 id="search-api-title" data-i18n="searchApiTitle">API de búsqueda de componentes de PC</h3>
                             <time class="period" datetime="2023">2023</time>
@@ -257,72 +269,74 @@
             <section class="section shell" id="habilidades" aria-labelledby="skills-title" data-scroll-return>
                 <div class="scroll-return-content">
                     <h2 class="section-title scroll-reveal" id="skills-title" data-i18n="skills">Habilidades</h2>
-                    <div class="skills-list scroll-reveal">
-                        <div class="skills-row">
-                            <h3 data-i18n="languages">Lenguajes</h3>
-                            <ul class="tags" role="list">
-                                <li>TypeScript</li>
-                                <li>JavaScript</li>
-                                <li>C#</li>
-                            </ul>
-                        </div>
-                        <div class="skills-row">
-                            <h3>Backend</h3>
-                            <ul class="tags" role="list">
-                                <li>NestJS</li>
-                                <li>.NET</li>
-                                <li>Express</li>
-                                <li data-i18n="restApis">APIs REST</li>
-                            </ul>
-                        </div>
-                        <div class="skills-row">
-                            <h3>Frontend</h3>
-                            <ul class="tags" role="list">
-                                <li>React</li>
-                                <li>Next.js</li>
-                                <li>Blazor WebAssembly</li>
-                            </ul>
-                        </div>
-                        <div class="skills-row">
-                            <h3 data-i18n="data">Datos</h3>
-                            <ul class="tags" role="list">
-                                <li>SQL Server</li>
-                                <li>MariaDB</li>
-                                <li>MongoDB</li>
-                                <li>Snowflake</li>
-                            </ul>
-                        </div>
+                </div>
+                <div class="skills-list scroll-reveal">
+                    <div class="skills-row" data-scroll-return-block>
+                        <h3 data-i18n="languages">Lenguajes</h3>
+                        <ul class="tags" role="list">
+                            <li>TypeScript</li>
+                            <li>JavaScript</li>
+                            <li>C#</li>
+                        </ul>
+                    </div>
+                    <div class="skills-row" data-scroll-return-block>
+                        <h3>Backend</h3>
+                        <ul class="tags" role="list">
+                            <li>NestJS</li>
+                            <li>.NET</li>
+                            <li>Express</li>
+                            <li data-i18n="restApis">APIs REST</li>
+                        </ul>
+                    </div>
+                    <div class="skills-row" data-scroll-return-block>
+                        <h3>Frontend</h3>
+                        <ul class="tags" role="list">
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>Blazor WebAssembly</li>
+                        </ul>
+                    </div>
+                    <div class="skills-row" data-scroll-return-block>
+                        <h3 data-i18n="data">Datos</h3>
+                        <ul class="tags" role="list">
+                            <li>SQL Server</li>
+                            <li>MariaDB</li>
+                            <li>MongoDB</li>
+                            <li>Snowflake</li>
+                        </ul>
                     </div>
                 </div>
             </section>
 
             <section class="section shell contact-section" id="cv" aria-labelledby="contact-title" data-scroll-return>
-                <div class="scroll-return-content">
-                    <div class="contact-panel scroll-reveal" id="contact">
-                        <div>
+                <div class="contact-panel scroll-reveal" id="contact">
+                    <div>
+                        <div class="scroll-return-content">
                             <h2 id="contact-title" data-i18n="contactTitle">Hablemos</h2>
+                        </div>
+                        <div data-scroll-return-block>
                             <p data-i18n="contactDescription">
                                 Si tienes un proyecto en mente, una oportunidad o quieres conversar sobre mi trabajo, escríbeme.
                             </p>
                             <p class="period" data-i18n="location">Hidalgo, México</p>
                         </div>
-                        <div class="contact-actions">
-                            <a class="button button-primary" href="https://drive.google.com/file/d/1my90UNEEVZezcETaDuPZXte8qfspJ3LB/view?usp=sharing" hreflang="es" target="_blank" rel="noopener noreferrer">
-                                <span data-i18n="viewResume">Ver currículum</span>
-                                <span aria-hidden="true">↗</span>
+                    </div>
+                    <div class="contact-actions" data-scroll-return-block>
+                        <a class="button button-primary" href="https://drive.google.com/file/d/1my90UNEEVZezcETaDuPZXte8qfspJ3LB/view?usp=sharing" hreflang="es" target="_blank" rel="noopener noreferrer">
+                            <span data-i18n="viewResume">Ver currículum</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <a class="button button-secondary" href="mailto:carlosisaacsanchezcalva@gmail.com">
+                            <span data-i18n="emailMe">Escríbeme por correo</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <div class="contact-social">
+                            <a class="text-link" href="https://github.com/CarlitosOMG/">
+                                GitHub <span aria-hidden="true">↗</span>
                             </a>
-                            <a class="button button-secondary" href="mailto:carlosisaacsanchezcalva@gmail.com">
-                                <span data-i18n="emailMe">Escríbeme por correo</span>
-                                <span aria-hidden="true">↗</span>
+                            <a class="text-link" href="https://www.linkedin.com/in/carlos-isaac-s%C3%A1nchez-calva-b1a640257/">
+                                LinkedIn <span aria-hidden="true">↗</span>
                             </a>
-                            <div class="contact-social">
-                                <a class="text-link" href="https://github.com/CarlitosOMG/">
-                                    GitHub <span aria-hidden="true">↗</span>
-                                </a>
-                                <a class="text-link" href="https://www.linkedin.com/in/carlos-isaac-s%C3%A1nchez-calva-b1a640257/">
-                                    LinkedIn <span aria-hidden="true">↗</span>
-                                </a>
-                            </div>
                         </div>
                     </div>
                 </div>
