@@ -1,5 +1,6 @@
 {
     const header = document.querySelector('.site-header')
+    const portraitDeck = document.querySelector('.hero-visual')
     const sections = [...document.querySelectorAll('[data-scroll-return]')]
     const revealBlocks = [...document.querySelectorAll('.scroll-reveal')]
     const returnBlocks = [...document.querySelectorAll('[data-scroll-return-block]')].map(block => ({
@@ -18,6 +19,9 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const sectionsAbove = new Set()
     const blocksAbove = new Set()
+    let portraitOpened = false
+    let portraitAbove = false
+    let portraitDealStart = window.scrollY
     let previousScroll = window.scrollY
     let framePending = false
 
@@ -33,6 +37,42 @@
             top += parent.offsetTop + parent.clientTop
         }
         return top
+    }
+
+    function checkPortraitMotion(scroll, viewportTop, descending, returning) {
+        const { top, bottom, height } = portraitDeck.getBoundingClientRect()
+        const viewportBottom = window.innerHeight
+        const visibleHeight = Math.min(bottom, viewportBottom) - Math.max(top, viewportTop)
+        const dealLine = viewportTop + 80
+
+        if (visibleHeight <= 0) {
+            portraitAbove = bottom <= viewportTop
+            portraitDealStart = portraitAbove ? null : scroll
+            portraitDeck.classList.remove('is-portrait-opening', 'is-portrait-reopening', 'is-portrait-dealing')
+            return
+        }
+
+        const firstEntry = !portraitOpened && !portraitAbove &&
+            visibleHeight >= Math.min(112, height, viewportBottom - viewportTop)
+        // The frame extends above the portrait. Use its resting inset to time the replay.
+        const frameReturning = returning && portraitAbove &&
+            top + parseFloat(getComputedStyle(portraitDeck, '::before').top) >= viewportTop + 1
+
+        if (firstEntry || frameReturning) {
+            portraitOpened = true
+            portraitAbove = false
+            portraitDeck.classList.add(frameReturning ? 'is-portrait-reopening' : 'is-portrait-opening')
+        }
+
+        // Let the portrait come back into view and wait for a sustained descent.
+        if (scroll === 0 || top > dealLine + 16) {
+            portraitDealStart = Math.min(portraitDealStart ?? scroll, scroll)
+        } else if (top <= dealLine && descending &&
+            portraitDealStart !== null && scroll - portraitDealStart >= 72 &&
+            !portraitDeck.matches('.is-portrait-opening, .is-portrait-reopening, .is-portrait-dealing')) {
+            portraitDealStart = null
+            portraitDeck.classList.add('is-portrait-dealing')
+        }
     }
 
     function layoutTagStack(stack) {
@@ -232,6 +272,7 @@
         previousScroll = scroll
 
         if (!reducedMotion.matches) {
+            if (portraitDeck) checkPortraitMotion(scroll, viewportTop, descending, returning)
             checkDownwardReveal(scroll, viewportTop, descending)
             checkReturningBlocks(scroll, viewportTop, returning)
             checkTagStacks(scroll, viewportTop, descending, returning)
@@ -259,7 +300,12 @@
     }
 
     document.addEventListener('animationend', ({ animationName, target }) => {
-        if (animationName === 'reveal-on-scroll') {
+        if ((animationName === 'open-portrait-deck' || animationName === 'reopen-portrait-deck') &&
+            target.matches('.hero-portrait')) {
+            portraitDeck.classList.remove('is-portrait-opening', 'is-portrait-reopening')
+        } else if (animationName === 'deal-portrait-deck' && target.matches('.hero-portrait')) {
+            portraitDeck.classList.remove('is-portrait-dealing')
+        } else if (animationName === 'reveal-on-scroll') {
             target.classList.remove('reveal-entered')
         } else if (animationName === 'return-scroll-block' || animationName === 'return-project-card') {
             clearBlockReturn(target)
@@ -270,6 +316,9 @@
 
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) {
+            portraitAbove = false
+            portraitDealStart = window.scrollY
+            portraitDeck?.classList.remove('is-portrait-opening', 'is-portrait-reopening', 'is-portrait-dealing')
             for (const block of revealBlocks) {
                 block.classList.remove('reveal-pending', 'reveal-entered')
             }

@@ -269,24 +269,25 @@ section,
 }
 
 .hero-visual {
+    --portrait-frame-outset: 1.35rem;
     position: relative;
+    isolation: isolate;
     justify-self: center;
     width: min(100%, 24rem);
 }
 
 .hero-portrait {
     position: relative;
-    isolation: isolate;
     padding: 0.55rem;
     border: 1px solid #43645f;
     border-radius: 5px;
     background: var(--surface);
 }
 
-.hero-portrait::before {
+.hero-visual::before {
     position: absolute;
     z-index: -1;
-    inset: -1.4rem -1.35rem 1.45rem 1.55rem;
+    inset: -1.4rem calc(-1 * var(--portrait-frame-outset)) 1.45rem 1.55rem;
     border: 1px solid #364e52;
     border-radius: 5px;
     background:
@@ -986,6 +987,45 @@ section,
         --hero-letter-tilt: 0deg;
     }
 
+    .hero-visual::before {
+        --deck-open-offset: -24px 21px;
+        --deck-open-angle: -4deg;
+        --deck-deal-offset: 16px -10px;
+        --deck-deal-angle: 3deg;
+        transform-origin: 40% 75%;
+    }
+
+    .hero-portrait {
+        --deck-open-offset: 5px 4px;
+        --deck-open-angle: 0.8deg;
+        --deck-deal-offset: -9px 4px;
+        --deck-deal-angle: -1.2deg;
+        --deck-deal-delay: 60ms;
+        transform-origin: 50% 75%;
+    }
+
+    .is-portrait-opening::before,
+    .is-portrait-opening .hero-portrait {
+        animation: open-portrait-deck 450ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    }
+
+    .is-portrait-reopening::before,
+    .is-portrait-reopening .hero-portrait {
+        animation: reopen-portrait-deck 500ms ease-in-out backwards;
+    }
+
+    .is-portrait-dealing::before,
+    .is-portrait-dealing .hero-portrait {
+        animation: deal-portrait-deck 440ms ease-in-out var(--deck-deal-delay, 0ms) backwards;
+    }
+
+    @media (43rem < width <= 70rem) {
+        .is-portrait-dealing::before {
+            --deck-deal-offset: clamp(0px, calc(var(--gutter) - var(--portrait-frame-outset) - 2px), 16px) -10px;
+            transform-origin: top right;
+        }
+    }
+
     .hero-portrait-corner {
         animation: trace-hero-corner 320ms linear
             calc(var(--hero-letter-duration) + 12 * var(--hero-letter-stagger)) backwards;
@@ -1011,6 +1051,20 @@ section,
     }
 
     @media (max-width: 43rem) {
+        .hero-visual::before {
+            --deck-open-offset: -21px 19px;
+            --deck-open-angle: -2.5deg;
+            --deck-deal-offset: 10px -7px;
+            --deck-deal-angle: 1.8deg;
+        }
+
+        .hero-portrait {
+            --deck-open-offset: 3px 3px;
+            --deck-open-angle: 0.5deg;
+            --deck-deal-offset: -6px 3px;
+            --deck-deal-angle: -0.7deg;
+        }
+
         .tags {
             --tag-stack-step: 11px;
         }
@@ -1180,6 +1234,43 @@ section,
 
     to {
         clip-path: inset(0);
+    }
+}
+
+@keyframes open-portrait-deck {
+    from {
+        translate: var(--deck-open-offset);
+        rotate: var(--deck-open-angle);
+    }
+
+    to {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+}
+
+@keyframes reopen-portrait-deck {
+    0%, 100% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+
+    26% {
+        translate: var(--deck-open-offset);
+        rotate: var(--deck-open-angle);
+        animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+}
+
+@keyframes deal-portrait-deck {
+    0%, 100% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+
+    45% {
+        translate: var(--deck-deal-offset);
+        rotate: var(--deck-deal-angle);
     }
 }
 
