@@ -14,11 +14,11 @@ const english = {
     navContact: 'Resume & contact',
     heroRole: 'Full-stack software developer',
     heroDescription:
-        'I build web applications and APIs for workflows such as managing business requisitions and student case files.',
+        'I build web applications end to end. I focus on backend development, turning business rules into features that support the day-to-day operations of businesses and organizations.',
     viewExperience: 'View experience',
     viewProjects: 'View projects',
     aboutDescription:
-        'I like to understand how a process works before building software for it. I’ve worked on web interfaces, APIs, databases, and business rules. I’ve also coordinated a development team and contributed to decisions about software architecture and integration.',
+        'I like to understand how a business works before deciding what to build. I focus on backend development, where I design and integrate APIs, implement business rules, optimize SQL queries, and handle concurrent requests. I’ve also built web interfaces and served as technical lead for a four-person team.',
     education: 'Education',
     degree: 'Computer Systems Engineering',
     educationPeriod: 'August 2019 – August 2024',
@@ -40,6 +40,8 @@ const english = {
     ssyrpTitle: 'SSyRP · Student case management',
     ssyrpDescription:
         'An ITSOEH system for managing Social Service and Professional Residency. I build the backend that supports staff as they review submissions and issue certificates.',
+    ssyrpConcurrency:
+        'I worked on handling concurrent requests when allocating spots in Social Service and Professional Residency programs. If two students request the last available spot in a program at the same time, the system assigns it to just one of them.',
     ssyrpWorkflow: 'From submission to certificate',
     ssyrpReviewTitle: 'Document review',
     ssyrpReview: 'Students submit documents at each stage for staff to review.',
