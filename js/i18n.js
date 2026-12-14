@@ -2,6 +2,8 @@ const languageSelect = document.getElementById('language')
 const defaultLanguage = document.documentElement.lang
 const pageDescription = document.querySelector('meta[name="description"]')
 const spanishDescription = pageDescription.content
+const resumeLink = document.getElementById('resume-link')
+const spanishResumeUrl = resumeLink.href
 
 const english = {
     metaDescription: 'Portfolio of Carlos Sánchez, a full-stack software developer.',
@@ -66,7 +68,8 @@ const english = {
     contactDescription:
         'Have a project in mind, an opportunity to share, or a question about my work? Get in touch.',
     location: 'Hidalgo, Mexico',
-    viewResume: 'View résumé (Spanish)',
+    viewResume: 'View résumé',
+    resumeUrl: 'https://drive.google.com/file/d/1iVEpbWXGi35yM5oigMtkBSI51pJdd9NC/view?usp=sharing',
     emailMe: 'Email me',
     copyright: '© 2026 Carlos Isaac Sánchez Calva. All rights reserved.',
     backToTop: 'Back to top'
@@ -80,13 +83,16 @@ const localizedElements = [...document.querySelectorAll('[data-i18n]')].map((ele
 
 function translatePage() {
     const isEnglish = languageSelect.value === 'en'
+    const language = isEnglish ? 'en' : defaultLanguage
 
     for (const { element, spanish, translation } of localizedElements) {
         element.textContent = isEnglish ? translation ?? spanish : spanish
     }
 
     pageDescription.content = isEnglish ? english.metaDescription : spanishDescription
-    document.documentElement.lang = isEnglish ? 'en' : defaultLanguage
+    document.documentElement.lang = language
+    resumeLink.href = isEnglish ? english.resumeUrl : spanishResumeUrl
+    resumeLink.hreflang = language
 }
 
 languageSelect.value = defaultLanguage
