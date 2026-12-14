@@ -1,164 +1,100 @@
-// List of available locales
-const availableLocales = ['es', 'en']
+const languageSelect = document.getElementById('language')
+const defaultLanguage = document.documentElement.lang
+const pageDescription = document.querySelector('meta[name="description"]')
+const spanishDescription = pageDescription.content
+const resumeLink = document.getElementById('resume-link')
+const spanishResumeUrl = resumeLink.href
 
-// Default locale.
-const defaultLanguage = 'es'
-
-let language = defaultLanguage
-
-let pageLanguage = defaultLanguage
-
-// Locale translations.
-const locales = {
-    es: {
-        nav: {
-            cvContact: 'Currículum y contacto'
-        },
-
-        home: {
-            name: 'Carlos Sánchez'
-        },
-
-        who: {
-            title: '¿Quién es Carlos?'
-        },
-
-        about: {
-            title: '¡Hola!',
-            paragraph1:
-                'Soy Carlos, desarrollador de software y alguien a quien le gusta entender cómo funcionan las cosas y convertir ideas en aplicaciones que realmente puedan ser utilizadas.',
-            paragraph2:
-                'Mi camino en el desarrollo web me ha llevado a trabajar tanto en frontend como en backend, pasando por tecnologías como JavaScript, TypeScript, C#, .NET, React y Blazor. También he tenido la oportunidad de trabajar con bases de datos y participar en proyectos donde no solo se trata de escribir código, sino de encontrar la mejor forma de resolver un problema.',
-            paragraph3:
-                'Disfruto aprender cosas nuevas, enfrentarme a problemas que al principio parecen complicados y, sobre todo, ver cómo una idea va tomando forma hasta convertirse en algo funcional.',
-            paragraph4:
-                'Actualmente sigo construyendo mi experiencia como desarrollador y buscando nuevos retos que me permitan seguir aprendiendo, mejorar mis habilidades y crear mejores soluciones.'
-        },
-
-        cv: {
-            title: 'Currículum',
-            description: 'Puedes descargar mi currículum en cualquier momento.',
-            link: 'Aquí'
-        },
-
-        contact: {
-            title: 'Contacto',
-            subtitle: 'Comencemos una conversación.',
-            description:
-                '¿Tienes un proyecto en mente o una oportunidad para mí? ¡Contáctame!'
-        },
-
-        location: {
-            country: 'Hidalgo, México'
-        },
-
-        footer: {
-            copyright:
-                '© 2026 Carlos Isaac Sánchez Calva. Todos los derechos reservados.'
-        }
-    },
-
-    en: {
-        nav: {
-            cvContact: 'Resume & Contact'
-        },
-
-        home: {
-            name: 'Carlos Sánchez'
-        },
-
-        who: {
-            title: 'Who is Carlos?'
-        },
-
-        about: {
-            title: 'Hello!',
-            paragraph1:
-                'I’m Carlos, a software developer who enjoys understanding how things work and turning ideas into applications that people can actually use.',
-            paragraph2:
-                'My journey in web development has led me to work on both frontend and backend development, using technologies such as JavaScript, TypeScript, C#, .NET, React, and Blazor. I’ve also had the opportunity to work with databases and take part in projects where it’s not just about writing code, but about finding the best way to solve a problem.',
-            paragraph3:
-                'I enjoy learning new things, taking on problems that seem complicated at first, and, above all, seeing an idea take shape until it becomes something functional.',
-            paragraph4:
-                'I’m currently continuing to build my experience as a developer and looking for new challenges that allow me to keep learning, improve my skills, and create better solutions.'
-        },
-
-        cv: {
-            title: 'Resume',
-            description: 'You can download my resume at any time.',
-            link: 'Here'
-        },
-
-        contact: {
-            title: 'Contact',
-            subtitle: 'Let’s start a conversation.',
-            description:
-                'Have a project in mind or an opportunity for me? Get in touch!'
-        },
-
-        location: {
-            country: 'Hidalgo, Mexico'
-        },
-
-        footer: {
-            copyright: '© 2026 Carlos Isaac Sánchez Calva. All rights reserved.'
-        }
-    }
+const english = {
+    metaDescription: 'Portfolio of Carlos Sánchez, a full-stack software developer.',
+    skip: 'Skip to content',
+    about: 'About',
+    experience: 'Experience',
+    projects: 'Projects',
+    skills: 'Skills',
+    language: 'Language',
+    navContact: 'Resume & contact',
+    heroRole: 'Full-stack software developer',
+    heroDescription:
+        'I build web applications end to end. I focus on backend development, turning business rules into features that support the day-to-day operations of businesses and organizations.',
+    viewExperience: 'View experience',
+    viewProjects: 'View projects',
+    aboutDescription:
+        'I like to understand how a business works before deciding what to build. I focus on backend development, where I design and integrate APIs, implement business rules, optimize SQL queries, and handle concurrent requests. I’ve also built web interfaces and served as technical lead for a four-person team.',
+    education: 'Education',
+    degree: 'Computer Systems Engineering',
+    educationPeriod: 'August 2019 – August 2024',
+    itsoehRole: 'Backend developer',
+    itsoehPeriod: 'September 2026 – Present',
+    itsoehDescription:
+        'I develop the backend for the Social Service and Professional Residency system (SSyRP). My work covers managing student case files at each stage, supporting document review, verifying payments before certificates are issued, and enabling ZIP downloads for completed cases.',
+    viewSsyrp: 'View the SSyRP case study',
+    quirozRole: 'Freelance full-stack developer',
+    quirozPeriod: 'April 2025 – Present',
+    quirozDescription:
+        'I led a four-person development team that built a requisition platform. I coordinated tasks and architectural decisions and contributed to the business logic, user interfaces, and database integration.',
+    viewRequisitions: 'View the requisition platform',
+    turingRole: 'Full-stack development intern',
+    turingPeriod: 'August 2024 – February 2025',
+    turingDescription:
+        'I developed and maintained web applications with JavaScript and TypeScript. I helped design and integrate REST APIs, build interfaces, and optimize queries in SQL Server and Snowflake.',
+    featuredProjects: 'Featured projects',
+    ssyrpTitle: 'SSyRP · Student case management',
+    ssyrpDescription:
+        'An ITSOEH system for managing Social Service and Professional Residency. I build the backend that supports staff as they review submissions and issue certificates.',
+    ssyrpConcurrency:
+        'I worked on handling concurrent requests when allocating spots in Social Service and Professional Residency programs. If two students request the last available spot in a program at the same time, the system assigns it to just one of them.',
+    ssyrpWorkflow: 'From submission to certificate',
+    ssyrpReviewTitle: 'Document review',
+    ssyrpReview: 'Students submit documents at each stage for staff to review.',
+    ssyrpPaymentTitle: 'Payment verification',
+    ssyrpPayment: 'The backend verifies the linked payment reference before staff can upload the certificate.',
+    ssyrpExportTitle: 'Completion and download',
+    ssyrpExport: 'Staff can download all the documents in a completed case as a ZIP file.',
+    requisitionsTitle: 'Business requisition platform',
+    requisitionsDescription:
+        'An application for creating, tracking, and managing requisitions. I built interface components with Blazor WebAssembly and business logic in .NET. I also coordinated how the team’s work came together.',
+    usersApiTitle: 'API for users and products',
+    usersApiDescription:
+        'A REST service built with Express and MongoDB. It uses JWT authentication and role-based permissions to control who can view, create, edit, or delete products.',
+    searchApiTitle: 'PC component search API',
+    searchApiDescription:
+        'A REST service built with TypeScript and Express. It supports keyword searches and catalog filters for category, availability, price, and rating.',
+    viewRepository: 'View repository',
+    languages: 'Languages',
+    restApis: 'REST APIs',
+    data: 'Data',
+    contactTitle: 'Let’s talk',
+    contactDescription:
+        'Have a project in mind, an opportunity to share, or a question about my work? Get in touch.',
+    location: 'Hidalgo, Mexico',
+    viewResume: 'View résumé',
+    resumeUrl: 'https://drive.google.com/file/d/1iVEpbWXGi35yM5oigMtkBSI51pJdd9NC/view?usp=sharing',
+    emailMe: 'Email me',
+    copyright: '© 2026 Carlos Isaac Sánchez Calva. All rights reserved.',
+    backToTop: 'Back to top'
 }
 
-const languageSelect = document.getElementById('language')
-
-languageSelect.addEventListener('change', () => {
-    language = languageSelect.value
-    pageLanguage = language
-
-    translatePage()
-})
+const localizedElements = [...document.querySelectorAll('[data-i18n]')].map((element) => ({
+    element,
+    spanish: element.textContent.trim(),
+    translation: english[element.dataset.i18n]
+}))
 
 function translatePage() {
-    // Get all page elements to be translated.
-    const elements = document.querySelectorAll('[data-i18n]')
+    const isEnglish = languageSelect.value === 'en'
+    const language = isEnglish ? 'en' : defaultLanguage
 
-    // Get JSON object of translations.
-    const json = locales[pageLanguage]
+    for (const { element, spanish, translation } of localizedElements) {
+        element.textContent = isEnglish ? translation ?? spanish : spanish
+    }
 
-    // On each element, found the translation from JSON file & update.
-    elements.forEach((element) => {
-        const key = element.getAttribute('data-i18n')
-        let text = key
-            .split('.')
-            .reduce((obj, i) => (obj ? obj[i] : null), json)
-
-        // Does this text have any variables? (eg {something})
-        const variables = text.match(/{(.*?)}/g)
-        if (variables) {
-            // Iterate each variable in the text.
-            variables.forEach((variable) => {
-                // Filter all `data-*` attributes for this element to find the matching key.
-                Object.entries(element.dataset).filter(([key, value]) => {
-                    if (`{${key}}` === variable) {
-                        try {
-                            // Attempt to run actual JavaScript code.
-                            text = text.replace(
-                                `${variable}`,
-                                new Function(`return (${value})`)()
-                            )
-                        } catch (error) {
-                            // Probably just static text replacement.
-                            text = text.replace(`${variable}`, value)
-                        }
-                    }
-                })
-            })
-        }
-
-        // Regular text replacement for given locale.
-        element.innerHTML = text
-    })
-
-    // Set <html> tag lang attribute.
-    const htmlElement = document.querySelector('html')
-    htmlElement.setAttribute('lang', pageLanguage)
+    pageDescription.content = isEnglish ? english.metaDescription : spanishDescription
+    document.documentElement.lang = language
+    resumeLink.href = isEnglish ? english.resumeUrl : spanishResumeUrl
+    resumeLink.hreflang = language
 }
 
+languageSelect.value = defaultLanguage
+languageSelect.addEventListener('change', translatePage)
 translatePage()
